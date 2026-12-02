@@ -38,6 +38,9 @@ IL2CPP_ARCHIVE_PATH = "arm64-v8a/libil2cpp.so"
 IL2CPP_LIBRARY_SHA256 = (
     "f2b19c465107370ffe5055dca0e33e6136c1ff616b2eb6e7e42cce3ee4cdf6c0"
 )
+IL2CPP_LIBRARY_SHA256_RUNTIME_ENCRYPTED = frozenset(
+    {"4fd10657e03217417712b02a23b201d9543b58e398dde3ade102f9435c95239c"}
+)
 INIT_TSS_MODULE = 0x463BCC0
 INIT_TSS_MODULE_PROLOGUE = bytes.fromhex("f44fbea9")
 ARM64_RETURN = bytes.fromhex("c0035fd6")
@@ -50,7 +53,12 @@ SOURCE_STAMP_ENTRY = "stamp-cert-sha256"
 SPLIT_ONLY_ENTRIES = frozenset({MANIFEST_ENTRY, SOURCE_STAMP_ENTRY})
 RESOURCE_TABLE_ENTRY = "resources.arsc"
 SHELL_DEX_ENTRY = "classes2.dex"
-SHELL_DEX_SHA256 = "07109a75a686d437994cf58f45ad69e61e46ae8c4a0236cb6acf3350bab7f6f9"
+SHELL_DEX_SHA256 = frozenset(
+    {
+        "07109a75a686d437994cf58f45ad69e61e46ae8c4a0236cb6acf3350bab7f6f9",
+        "07489f8ea2599dce706c89665ae58daf3b7239a205a1c837455ccf749e9c26e7",
+    }
+)
 SDK_DEX_ENTRY = "classes.dex"
 SDK_DEX_SHA256 = "41b0e6e90ea3cd989b095858be6204727b63dc5398e9aaa9a090ab12647e7f2c"
 ACE_JAVA_LIBRARY_LOAD = 0x37620C
@@ -276,6 +284,41 @@ CLIENT_BUILDS_BY_METADATA_MD5 = {
             MetadataFieldDefault(0x1135540, "20270323000000"),
         ),
         unity_build_date=639294094893914812,
+    ),
+    "ed404ac1e0b30ac07163ac1dafe023bc": ClientBuild(
+        version_code=1199538,
+        string_literal_data_offset=0x54DB8,
+        dir_address=MetadataLiteral(
+            0x16528, "trunk_global_dist|dirsvr.pokemon-unitepgame.com:10001"
+        ),
+        cloud_control_host=MetadataLiteral(0x5888, "gcloudctrl.iegcom.com"),
+        image_cdn_address=MetadataLiteral(
+            0x40248, "https://image.pokemon-unitepgame.com/Encrypt"
+        ),
+        gvoice_server_url=MetadataLiteral(0x11650, "udp://sg.voice.gcloudcs.com:8700"),
+        update_hosts=(
+            MetadataLiteral(0x3F400, "puffer.6.669535640.nishikigcloud.iegcom.com"),
+            MetadataLiteral(0x3F3F8, "pre-puffer.5.669535640.nishikigcloud.iegcom.com"),
+            MetadataLiteral(0x51BB8, "download.2.669535640.nishikigcloud.iegcom.com"),
+            MetadataLiteral(
+                0x51BB0, "pre-download.1.669535640.nishikigcloud.iegcom.com"
+            ),
+        ),
+        telemetry_addresses=(
+            MetadataLiteral(0x54C8, "https://android.crashsight.wetest.net/pb/async"),
+            MetadataLiteral(0x18AA0, "qqcollect.pgame.cn.qq.com:31010"),
+            MetadataLiteral(0x18B40, "qqcollect.pgame.cn.qq.com"),
+        ),
+        service_end_times=(
+            MetadataLiteral(0x57C8, "20270630050000"),
+            MetadataLiteral(0x3C028, "20270323000000"),
+        ),
+        service_end_time_defaults=(
+            MetadataFieldDefault(0x113B984, "20270323000000"),
+            MetadataFieldDefault(0x113B996, "20270630050000"),
+            MetadataFieldDefault(0x113B9A8, "20270323000000"),
+        ),
+        unity_build_date=639312766111692609,
     ),
 }
 
@@ -1969,7 +2012,7 @@ def sign_apk(
 
 
 def disable_signature_shell(content: bytes) -> bytes:
-    if hashlib.sha256(content).hexdigest() != SHELL_DEX_SHA256:
+    if hashlib.sha256(content).hexdigest() not in SHELL_DEX_SHA256:
         raise BuildError(
             f"Unsupported classes2.dex: cannot locate AnoApplication.attachBaseContextShell safely. Supported versionCodes: {supported_version_codes()}."
         )
@@ -2057,7 +2100,10 @@ def patch_gvoice_config(content: bytes, target: HostTarget) -> bytes:
 
 
 def disable_ace_startup(content: bytes) -> bytes:
-    if hashlib.sha256(content).hexdigest() != IL2CPP_LIBRARY_SHA256:
+    digest = hashlib.sha256(content).hexdigest()
+    if digest in IL2CPP_LIBRARY_SHA256_RUNTIME_ENCRYPTED:
+        return content
+    if digest != IL2CPP_LIBRARY_SHA256:
         raise BuildError(
             f"Unsupported libil2cpp.so: cannot locate InitTssModule safely. Supported versionCodes: {supported_version_codes()}."
         )
