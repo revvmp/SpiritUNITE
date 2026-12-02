@@ -72663,5 +72663,80 @@
       0
     ],
     "OutSideItemStackSize": 99
+  },
+  {
+    "OutSideItemType": 150,
+    "ExpireTransNum": 1000000,
+    "OutSideItemId": 1002015909,
+    "OutSideItemCategory": 4,
+    "ExpireTransId": 1000000002,
+    "ItemParam": [
+      88,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "OutSideItemTypeParam": [
+      0,
+      0,
+      0
+    ],
+    "OutSideItemStackSize": 999
+  },
+  {
+    "OutSideItemType": 150,
+    "ExpireTransNum": 1000000,
+    "OutSideItemId": 1002015910,
+    "OutSideItemCategory": 4,
+    "ExpireTransId": 1000000002,
+    "ItemParam": [
+      89,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "OutSideItemTypeParam": [
+      0,
+      0,
+      0
+    ],
+    "OutSideItemStackSize": 999
+  },
+  {
+    "OutSideItemType": 150,
+    "ExpireTransNum": 1000000,
+    "OutSideItemId": 1002015911,
+    "OutSideItemCategory": 4,
+    "ExpireTransId": 1000000002,
+    "ItemParam": [
+      90,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "OutSideItemTypeParam": [
+      0,
+      0,
+      0
+    ],
+    "OutSideItemStackSize": 999
   }
 ]

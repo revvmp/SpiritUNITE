@@ -220422,5 +220422,80 @@
     "OffTime": "20300501000000",
     "DiscountCouponsBuy": 60,
     "ShopID": 130352
+  },
+  {
+    "ShopType": 5,
+    "ShopResID": 1002015909,
+    "SubShopItemIDs": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsCouponsBuy": 1,
+    "BuyLimitType": 3,
+    "CouponsBuy": 60,
+    "OnTime": "20270101000000",
+    "Level": 6,
+    "BuyLimitNum": 5,
+    "ABTestID": 1,
+    "OffTime": "20270131223000",
+    "ShopID": 130353
+  },
+  {
+    "ShopType": 5,
+    "ShopResID": 1002015910,
+    "SubShopItemIDs": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsCouponsBuy": 1,
+    "BuyLimitType": 3,
+    "CouponsBuy": 60,
+    "OnTime": "20270201000000",
+    "Level": 6,
+    "BuyLimitNum": 5,
+    "ABTestID": 1,
+    "OffTime": "20270228223000",
+    "ShopID": 130354
+  },
+  {
+    "ShopType": 5,
+    "ShopResID": 1002015911,
+    "SubShopItemIDs": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsCouponsBuy": 1,
+    "BuyLimitType": 3,
+    "CouponsBuy": 60,
+    "OnTime": "20270301000000",
+    "Level": 6,
+    "BuyLimitNum": 5,
+    "ABTestID": 1,
+    "OffTime": "20270322223000",
+    "ShopID": 130355
   }
 ]

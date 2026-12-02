@@ -8096,6 +8096,7 @@ enum PB_ENUM_RES_ERROR_CODE {
   PB_ENUM_RES_ERROR_CODE_PbErrRoomGlobalBanPokemonChg = 97062;
   PB_ENUM_RES_ERROR_CODE_PbErrRoomBrefGlobalBanned = 97063;
   PB_ENUM_RES_ERROR_CODE_PbErrCltDataSyncLimit = 97064;
+  PB_ENUM_RES_ERROR_CODE_PbErrSvrDataSyncLimit = 97065;
 }
 
 enum PB_ENUM_RES_EXTRAEFFECTTYPE {
@@ -11175,6 +11176,12 @@ enum PB_ENUM_RES_RESGLOBAL {
   PB_ENUM_RES_RESGLOBAL_PbResglobalAllowCharge = 2084;
   PB_ENUM_RES_RESGLOBAL_PbResglobalOfflineLibrarySyncInterval = 2085;
   PB_ENUM_RES_RESGLOBAL_PbResglobalOfflineLibrarySyncCd = 2086;
+  PB_ENUM_RES_RESGLOBAL_PbResglobalOfflineLibraryCaptureTimeout = 2087;
+  PB_ENUM_RES_RESGLOBAL_PbResglobalOfflineLibraryCaptureRetryCount = 2088;
+  PB_ENUM_RES_RESGLOBAL_PbResglobalOfflineLibraryDeltaDebounce = 2089;
+  PB_ENUM_RES_RESGLOBAL_PbResglobalOfflineLibraryDeltaMaxWait = 2090;
+  PB_ENUM_RES_RESGLOBAL_PbResglobalOfflineLibraryPassiveFlushQuiet = 2091;
+  PB_ENUM_RES_RESGLOBAL_PbResglobalOfflineLibrarySyncRetryInterval = 2092;
 }
 
 enum PB_ENUM_RES_RESGLOBALSTR {
