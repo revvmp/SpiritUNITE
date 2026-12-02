@@ -558,9 +558,7 @@ public sealed class RankedManager
 
         var now = clock.GetUtcNow().ToUnixTimeSeconds();
         var season = RankedMatch.FindCurrentSeason(gameData, clock.GetUtcNow()).Season;
-        if (season.ForbidTime != 0
-            && UTCTimeUtil.CfgTime2ServerUnixTime(season.ForbidTime) <= now
-            && now <= UTCTimeUtil.CfgTime2ServerUnixTime(season.FinishTime))
+        if (season.ForbidTime != 0 && UTCTimeUtil.CfgTime2ServerUnixTime(season.ForbidTime) <= now)
         {
             return new(PB_ENUM_RES_ERROR_CODE.PbErrRankedMatchForbidTime);
         }
