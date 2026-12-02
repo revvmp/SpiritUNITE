@@ -71,6 +71,7 @@ public static class HttpServer
         ImageCdnEndpoints.Map(app);
         GalleryEndpoints.Map(app);
         GiftCodeEndpoints.Map(app);
+        CloudControlEndpoints.Map(app);
         AboutPage.Map(app);
         AdminEndpoints.Map(app);
     }

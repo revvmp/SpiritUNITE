@@ -230,6 +230,9 @@ public static class Server
             .Validate(options => options.IsValid(), "ResourceArchive settings are invalid: Directory must be set and BaseUrl must be empty or an absolute http or https URL with no query, fragment or user info")
             .ValidateOnStart();
 
+        builder.Services.AddOptions<CloudControlOptions>()
+            .BindConfiguration(CloudControlOptions.SectionName, options => options.ErrorOnUnknownConfiguration = true);
+
         builder.Services.AddOptions<UpdateServerOptions>()
             .BindConfiguration(UpdateServerOptions.SectionName, options => options.ErrorOnUnknownConfiguration = true)
             .Validate(options => options.IsValid(), "UpdateServer settings are invalid: Host must be empty or an address without spaces, Port 1-65535")
