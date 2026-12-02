@@ -83,7 +83,7 @@ Files go in the folder set by `ResourceArchive.Directory` in `appsettings.json` 
 ## Build the APK (Local Development)
 
 1. Put your own official `base.apk`, `split_ab.apk` and `split_config.arm64_v8a.apk` in one folder. For
-   iOS, use your own decrypted IPA. Build `1198241` (1.25.1.1) is currently supported, for both the APK and the IPA.
+   iOS, use your own decrypted IPA. Build `1199538` (1.26.1.1) is currently supported, for both the APK and the IPA.
 2. For local development, set `LobbyServer.Host` in `appsettings.json` to your PC's local network IPv4 address, and set `TcpServer.BindAddress` and `HttpServer.BindAddress` to `0.0.0.0`.
    ```json
    "TcpServer": {

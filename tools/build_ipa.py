@@ -16,8 +16,8 @@ from pathlib import Path, PurePosixPath
 REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
 APPSETTINGS_PATH = REPOSITORY_ROOT / "src/SpiritUnite.Core/appsettings.json"
 DEFAULT_WORK_DIR = REPOSITORY_ROOT / "ipa-build"
-SUPPORTED_BUNDLE_VERSION = "1198241"
-SUPPORTED_CLIENT_BUILD = f"iOS build {SUPPORTED_BUNDLE_VERSION} (1.25.1.1)"
+SUPPORTED_BUNDLE_VERSION = "1199538"
+SUPPORTED_CLIENT_BUILD = f"iOS build {SUPPORTED_BUNDLE_VERSION} (1.26.1.1)"
 UNSUPPORTED_BUILD_HINT = f"build_ipa supports only {SUPPORTED_CLIENT_BUILD}; another build needs its metadata, framework hashes and offsets added to the tool"
 
 PAYLOAD_FOLDER = "Payload"
@@ -91,7 +91,7 @@ GCLOUD_ARM64_UNSIGNED_SHA256 = (
 )
 UNITY_FRAMEWORK_EXECUTABLE = "Frameworks/UnityFramework.framework/UnityFramework"
 UNITY_UNENCRYPTED_SHA256 = (
-    "b567354a7bb326cfe333d3c062d84a30c258502add9fb1e8f3ff24817697173c"
+    "8243bb99484c4f1ab039731a342ddad851e97661e6530bb1990d2466f51e9416"
 )
 ACE_FRAMEWORK_EXECUTABLE = "Frameworks/anogs.framework/anogs"
 ACE_ARM64_UNSIGNED_SHA256 = (
@@ -99,14 +99,14 @@ ACE_ARM64_UNSIGNED_SHA256 = (
 )
 FRAMEWORK_SIGNATURE_OFFSETS = {
     GCLOUD_FRAMEWORK_EXECUTABLE: 0x1CE14E0,
-    UNITY_FRAMEWORK_EXECUTABLE: 0x9992000,
+    UNITY_FRAMEWORK_EXECUTABLE: 0x99BE2A0,
     ACE_FRAMEWORK_EXECUTABLE: 0x363D80,
 }
-UNITY_ENCRYPTED_RANGE = (0x4000, 0x7F58000)
-UNITY_SDK_MODULE_NAME = 0x7BA9C40
+UNITY_ENCRYPTED_RANGE = (0x4000, 0x7F80000)
+UNITY_SDK_MODULE_NAME = 0x7BD08DC
 UNITY_SDK_MODULE_NAME_BYTES = b"ThirdPartySdkInterface.dll\x00"
-METADATA_SHA256 = "203f1bc6c098cccaa15e3b0f403f58d45bd2ca1a1ab7445d7b7eb337430187ee"
-INIT_TSS_MODULE = 0x67FBC70
+METADATA_SHA256 = "c65c92347aed990df96d5a6787861eb901605bdd2deb98c5cbfc354035126396"
+INIT_TSS_MODULE = 0x681D634
 INIT_TSS_MODULE_PROLOGUE = bytes.fromhex("f44fbea9fd7b01a9fd430091f30300aa")
 ACE_DID_FINISH_LAUNCHING = 0x3AD1C
 ACE_DID_FINISH_LAUNCHING_PROLOGUE = bytes.fromhex("f657bda9f44f01a9")
@@ -151,6 +151,22 @@ MAX_APP_LABEL_LENGTH = 50
 
 OFFICIAL_DIR_ADDRESS = "trunk_global_dist|dirsvr.pokemon-unitepgame.com:10001"
 OFFICIAL_CLOUD_CONTROL_HOST = "gcloudctrl.iegcom.com"
+OFFICIAL_CLOUD_CONTROL_URL = (
+    "https://{0}/cfgpush/getConfig?com_params={{"
+    '\n            "app_ver":"{1}",'
+    '\n            "bid":"{2}",'
+    '\n            "cid":"{3}",'
+    '\n            "oid":"{4}",'
+    '\n            "did":"{5}",'
+    '\n            "gid":"{6}",'
+    '\n            "mfrs":"{7}",'
+    '\n            "mtype":"{8}",'
+    '\n            "os":"{9}",'
+    '\n            "os_ver":"{10}",'
+    '\n            "app_ver":"{11}",'
+    '\n            "sdk_list":{{}}}}'
+    '&biz_params={{"rule_id":{12}}}&ct={13}'
+)
 OFFICIAL_IMAGE_CDN_ADDRESS = "https://image.pokemon-unitepgame.com/Encrypt"
 OFFICIAL_GVOICE_SERVER_URL = "udp://sg.voice.gcloudcs.com:8700"
 TDM_ROUTE_HOST = "tdm.deltaverse-intl.com"
@@ -231,6 +247,12 @@ class LiteralPatch:
 
 
 LITERAL_PATCHES = (
+    LiteralPatch(
+        OFFICIAL_CLOUD_CONTROL_URL,
+        lambda target: re.sub(r"\s+", "", OFFICIAL_CLOUD_CONTROL_URL).replace(
+            "https://{0}", target.web_origin
+        ),
+    ),
     LiteralPatch(OFFICIAL_DIR_ADDRESS, lambda target: target.dir_address),
     LiteralPatch(
         OFFICIAL_CLOUD_CONTROL_HOST, lambda target: CLOUD_CONTROL_REPLACEMENT_HOST
@@ -266,9 +288,9 @@ class MetadataFieldDefault:
 
 
 SERVICE_END_TIME_FIELD_DEFAULTS = (
-    MetadataFieldDefault(0x11370F5, "20270323000000"),
-    MetadataFieldDefault(0x1137107, "20270630050000"),
-    MetadataFieldDefault(0x1137119, "20270323000000"),
+    MetadataFieldDefault(0x113D4E1, "20270323000000"),
+    MetadataFieldDefault(0x113D4F3, "20270630050000"),
+    MetadataFieldDefault(0x113D505, "20270323000000"),
 )
 
 
